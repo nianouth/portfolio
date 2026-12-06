@@ -23,6 +23,8 @@ jobs:
 
       - name: Build with Astro and upload artifact
         uses: withastro/action@v3
+        with:
+          node-version: "22"
         # 官方 action 会自动完成：安装 Node、npm ci、astro build、上传 dist 产物
 
   deploy:
