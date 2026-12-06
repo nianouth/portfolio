@@ -3,52 +3,63 @@ import Layout from "../layouts/Layout.astro";
 import { resume } from "../data/resume";
 
 const buttonPrimary =
-  "inline-flex items-center justify-center rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition-[background-color,transform] duration-150 ease-out-strong hover:bg-neutral-700 active:scale-[0.97]";
-const buttonSecondary =
-  "inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 shadow-border transition-[box-shadow,color,transform] duration-150 ease-out-strong hover:text-neutral-950 hover:shadow-border-lg active:scale-[0.97]";
+  "inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-[background-color,transform] duration-150 ease-out-strong hover:bg-neutral-200 active:scale-[0.97]";
+const buttonGlass =
+  "glass inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium text-neutral-200 transition-[background-color,transform] duration-150 ease-out-strong hover:bg-white/10 active:scale-[0.97]";
+const chip = "rounded-md bg-white/5 px-2.5 py-1 text-[13px] text-neutral-400";
 ---
 
 <Layout>
   <!-- Hero / 关于我 -->
-  <section id="about" class="py-20 sm:py-28">
-    <p class="enter text-sm text-neutral-400">你好，我是</p>
+  <section id="about" class="scroll-mt-28 py-24 sm:py-32">
+    <div class="enter">
+      <span class="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] text-neutral-300">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+        </span>
+        {resume.availability}
+      </span>
+    </div>
+
+    <p class="enter mt-8 text-sm text-neutral-500" style="--enter-delay: 60ms">你好，我是</p>
     <h1
-      class="enter mt-3 text-5xl font-semibold tracking-tight text-neutral-950"
-      style="--enter-delay: 60ms"
+      class="enter text-gradient mt-3 text-6xl font-semibold tracking-tight sm:text-7xl"
+      style="--enter-delay: 120ms"
     >
       {resume.name}
     </h1>
-    <p class="enter mt-4 text-lg text-neutral-500" style="--enter-delay: 120ms">
+    <p class="enter mt-5 text-xl text-neutral-400" style="--enter-delay: 180ms">
       {resume.title}
     </p>
     <p
-      class="enter mt-6 max-w-xl leading-relaxed text-balance text-neutral-600"
-      style="--enter-delay: 180ms"
+      class="enter mt-6 max-w-xl leading-relaxed text-balance text-neutral-400"
+      style="--enter-delay: 240ms"
     >
       {resume.tagline}
     </p>
 
-    <div class="enter mt-9 flex flex-wrap gap-3" style="--enter-delay: 240ms">
+    <div class="enter mt-10 flex flex-wrap gap-3" style="--enter-delay: 300ms">
       <a href={`mailto:${resume.email}`} class={buttonPrimary}>联系我</a>
-      <a href={resume.github} target="_blank" rel="noopener noreferrer" class={buttonSecondary}>
+      <a href={resume.github} target="_blank" rel="noopener noreferrer" class={buttonGlass}>
         GitHub
       </a>
       {resume.blog && (
-        <a href={resume.blog} target="_blank" rel="noopener noreferrer" class={buttonSecondary}>
+        <a href={resume.blog} target="_blank" rel="noopener noreferrer" class={buttonGlass}>
           博客
         </a>
       )}
     </div>
 
     <div
-      class="enter mt-10 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-400"
-      style="--enter-delay: 300ms"
+      class="enter mt-10 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-500"
+      style="--enter-delay: 360ms"
     >
       <span>{resume.location}</span>
       <span aria-hidden="true">·</span>
       <a
         href={`mailto:${resume.email}`}
-        class="underline decoration-neutral-300 underline-offset-4 transition-colors duration-150 hover:text-neutral-950 hover:decoration-neutral-950"
+        class="underline decoration-white/20 underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white/60"
       >
         {resume.email}
       </a>
@@ -56,18 +67,14 @@ const buttonSecondary =
   </section>
 
   <!-- 技能 -->
-  <section class="reveal py-14">
-    <h2 class="text-xl font-semibold tracking-tight text-neutral-950">技能</h2>
+  <section class="reveal scroll-mt-28 py-14">
+    <h2 class="text-xl font-semibold tracking-tight text-white">技能</h2>
     <div class="mt-7 grid gap-4 sm:grid-cols-2">
       {resume.skills.map((group) => (
-        <div class="rounded-2xl bg-white p-5 shadow-border">
-          <h3 class="text-[13px] font-medium text-neutral-400">{group.group}</h3>
+        <div class="spotlight glass rounded-2xl p-5">
+          <h3 class="text-[13px] font-medium text-neutral-500">{group.group}</h3>
           <ul class="mt-3 flex flex-wrap gap-1.5">
-            {group.items.map((item) => (
-              <li class="rounded-md bg-neutral-100 px-2.5 py-1 text-[13px] text-neutral-600">
-                {item}
-              </li>
-            ))}
+            {group.items.map((item) => <li class={chip}>{item}</li>)}
           </ul>
         </div>
       ))}
@@ -75,16 +82,16 @@ const buttonSecondary =
   </section>
 
   <!-- 项目 -->
-  <section id="projects" class="reveal py-14">
-    <h2 class="text-xl font-semibold tracking-tight text-neutral-950">项目</h2>
+  <section id="projects" class="reveal scroll-mt-28 py-14">
+    <h2 class="text-xl font-semibold tracking-tight text-white">项目</h2>
     <div class="mt-7 grid gap-4 sm:grid-cols-2">
       {resume.projects.map((project) => (
-        <article class="group flex flex-col rounded-2xl bg-white p-6 shadow-border transition-[box-shadow,transform] duration-200 ease-out-strong hover:-translate-y-0.5 hover:shadow-border-lg">
-          <h3 class="text-[15px] font-semibold text-neutral-950">{project.name}</h3>
-          <p class="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">{project.description}</p>
+        <article class="spotlight glass group flex flex-col rounded-2xl p-6 transition-[background-color,transform] duration-200 ease-out-strong hover:-translate-y-0.5 hover:bg-white/[0.07]">
+          <h3 class="text-[15px] font-semibold text-white">{project.name}</h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-neutral-400">{project.description}</p>
           <ul class="mt-4 flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
-              <li class="rounded-md bg-neutral-100 px-2 py-0.5 text-xs text-neutral-500">{tag}</li>
+              <li class="rounded-md bg-white/5 px-2 py-0.5 text-xs text-neutral-500">{tag}</li>
             ))}
           </ul>
           <div class="mt-5 flex gap-5 text-sm">
@@ -93,7 +100,7 @@ const buttonSecondary =
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-medium text-neutral-950 underline decoration-neutral-300 underline-offset-4 transition-colors duration-150 hover:decoration-neutral-950"
+                class="font-medium text-white underline decoration-white/25 underline-offset-4 transition-colors duration-150 hover:decoration-white/70"
               >
                 在线访问
               </a>
@@ -103,7 +110,7 @@ const buttonSecondary =
                 href={project.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-neutral-500 transition-colors duration-150 hover:text-neutral-950"
+                class="text-neutral-500 transition-colors duration-150 hover:text-white"
               >
                 源码
               </a>
@@ -115,56 +122,65 @@ const buttonSecondary =
   </section>
 
   <!-- 经历 -->
-  <section id="experience" class="reveal py-14">
-    <h2 class="text-xl font-semibold tracking-tight text-neutral-950">工作经历</h2>
-    <ol class="mt-8 space-y-10 border-l border-neutral-200 pl-8">
+  <section id="experience" class="reveal scroll-mt-28 py-14">
+    <h2 class="text-xl font-semibold tracking-tight text-white">工作经历</h2>
+    <ol class="mt-8 space-y-10 border-l border-white/10 pl-8">
       {resume.experience.map((job, i) => (
         <li class="relative">
           <span
             class:list={[
-              "absolute -left-[35px] top-[7px] h-[9px] w-[9px] rounded-full",
-              i === 0 ? "bg-neutral-900" : "bg-neutral-300",
+              "absolute -left-[34.5px] top-[7px] h-[9px] w-[9px] rounded-full",
+              i === 0
+                ? "bg-white shadow-[0_0_14px_rgb(255_255_255/0.6)]"
+                : "bg-neutral-600",
             ]}
           ></span>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 class="text-[15px] font-semibold text-neutral-950">
+            <h3 class="text-[15px] font-semibold text-white">
               {job.role} · {job.company}
             </h3>
-            <span class="text-[13px] tabular-nums text-neutral-400">{job.period}</span>
+            <span class="text-[13px] tabular-nums text-neutral-500">{job.period}</span>
           </div>
-          <ul class="mt-2 list-disc space-y-1 pl-4 text-sm leading-relaxed text-neutral-600 marker:text-neutral-300">
+          <ul class="mt-2 list-disc space-y-1 pl-4 text-sm leading-relaxed text-neutral-400 marker:text-neutral-600">
             {job.points.map((point) => <li>{point}</li>)}
           </ul>
         </li>
       ))}
     </ol>
 
-    <h2 class="mt-16 text-xl font-semibold tracking-tight text-neutral-950">教育经历</h2>
-    <ol class="mt-8 space-y-8 border-l border-neutral-200 pl-8">
+    <h2 class="mt-16 text-xl font-semibold tracking-tight text-white">教育经历</h2>
+    <ol class="mt-8 space-y-8 border-l border-white/10 pl-8">
       {resume.education.map((edu) => (
         <li class="relative">
-          <span class="absolute -left-[35px] top-[7px] h-[9px] w-[9px] rounded-full bg-neutral-300"></span>
+          <span class="absolute -left-[34.5px] top-[7px] h-[9px] w-[9px] rounded-full bg-neutral-600"></span>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 class="text-[15px] font-semibold text-neutral-950">{edu.school}</h3>
-            <span class="text-[13px] tabular-nums text-neutral-400">{edu.period}</span>
+            <h3 class="text-[15px] font-semibold text-white">{edu.school}</h3>
+            <span class="text-[13px] tabular-nums text-neutral-500">{edu.period}</span>
           </div>
-          <p class="mt-1 text-sm text-neutral-600">{edu.degree}</p>
+          <p class="mt-1 text-sm text-neutral-400">{edu.degree}</p>
         </li>
       ))}
     </ol>
   </section>
 
   <!-- 联系 -->
-  <section id="contact" class="reveal py-20 text-center">
-    <h2 class="text-2xl font-semibold tracking-tight text-neutral-950">联系我</h2>
-    <p class="mx-auto mt-4 max-w-md text-balance leading-relaxed text-neutral-500">
-      对我的经历或项目感兴趣？欢迎通过邮件或 GitHub 与我交流。
-    </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href={`mailto:${resume.email}`} class={buttonPrimary}>{resume.email}</a>
-      <a href={resume.github} target="_blank" rel="noopener noreferrer" class={buttonSecondary}>
-        GitHub
-      </a>
+  <section id="contact" class="reveal scroll-mt-28 py-16">
+    <div class="glass relative overflow-hidden rounded-3xl px-6 py-16 text-center">
+      <div
+        class="pointer-events-none absolute -top-32 left-1/2 h-72 w-[38rem] -translate-x-1/2 rounded-full bg-indigo-500/25 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+      <h2 class="text-gradient relative text-3xl font-semibold tracking-tight">联系我</h2>
+      <p class="relative mx-auto mt-4 max-w-md text-balance leading-relaxed text-neutral-400">
+        对我的经历或项目感兴趣？欢迎通过邮件或 GitHub 与我交流。
+      </p>
+      <div class="relative mt-8 flex flex-wrap justify-center gap-3">
+        <a href={`mailto:${resume.email}`} class={buttonPrimary}>{resume.email}</a>
+        <a href={resume.github} target="_blank" rel="noopener noreferrer" class={buttonGlass}>
+          GitHub
+        </a>
+      </div>
     </div>
   </section>
 </Layout>
@@ -182,4 +198,12 @@ const buttonSecondary =
     { rootMargin: "0px 0px -80px 0px", threshold: 0.1 },
   );
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+  document.querySelectorAll<HTMLElement>(".spotlight").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--y", `${e.clientY - rect.top}px`);
+    });
+  });
 </script>

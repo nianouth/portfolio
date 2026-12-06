@@ -32,29 +32,47 @@ const nav = [
       document.documentElement.classList.add("js");
     </script>
   </head>
-  <body class="bg-white text-neutral-700 antialiased">
-    <header class="sticky top-0 z-10 border-b border-neutral-950/5 bg-white/70 backdrop-blur-md">
-      <nav class="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
-        <a href="#top" class="text-[15px] font-semibold tracking-tight text-neutral-950">
+  <body class="bg-neutral-950 text-neutral-300 antialiased">
+    <!-- 极光背景 -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+      <div class="aurora-blob left-[-12%] top-[-22%] h-[48rem] w-[48rem] bg-indigo-600/25"></div>
+      <div
+        class="aurora-blob right-[-18%] top-[8%] h-[40rem] w-[40rem] bg-cyan-500/15"
+        style="animation-delay: -12s"
+      >
+      </div>
+      <div
+        class="aurora-blob bottom-[-28%] left-[18%] h-[44rem] w-[44rem] bg-violet-600/20"
+        style="animation-delay: -24s"
+      >
+      </div>
+    </div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <!-- 悬浮毛玻璃导航 -->
+    <header class="fixed inset-x-0 top-4 z-20 flex justify-center px-4">
+      <nav class="glass flex items-center gap-1 rounded-full py-1.5 pl-5 pr-2 shadow-2xl shadow-black/30">
+        <a href="#top" class="mr-3 text-sm font-semibold tracking-tight text-white">
           {resume.name}
         </a>
-        <ul class="flex gap-5 text-sm text-neutral-500">
-          {nav.map((item) => (
-            <li>
-              <a href={item.href} class="transition-colors duration-150 hover:text-neutral-950">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              class="rounded-full px-3 py-1.5 text-[13px] text-neutral-400 transition-[color,background-color] duration-150 hover:bg-white/10 hover:text-white"
+            >
+              {item.label}
+            </a>
+          ))
+        }
       </nav>
     </header>
 
-    <main id="top" class="mx-auto max-w-3xl px-6">
+    <main id="top" class="relative z-10 mx-auto max-w-3xl px-6">
       <slot />
     </main>
 
-    <footer class="mt-8 border-t border-neutral-950/5 py-10 text-center text-[13px] text-neutral-400">
+    <footer class="relative z-10 mt-8 py-10 text-center text-[13px] text-neutral-500">
       <p>© {new Date().getFullYear()} {resume.name} · Built with Astro · Hosted on GitHub Pages</p>
     </footer>
   </body>

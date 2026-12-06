@@ -29,6 +29,7 @@ export const resume = {
   title: "软件工程师 / Software Engineer",
   tagline: "一句话介绍自己：专注于什么领域，擅长什么，正在寻找什么机会。",
   location: "中国 · 上海",
+  availability: "正在接受新的工作机会",
   email: "you@example.com",
   github: "https://github.com/your-username",
   blog: "", // 可选，留空则不显示
