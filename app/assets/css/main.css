@@ -21,6 +21,7 @@ html {
 body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  background-color: #0a0a0a;
   background-image: radial-gradient(
     ellipse 70% 32rem at 50% -6rem,
     rgb(255 255 255 / 0.055),
@@ -39,31 +40,7 @@ body {
   border-radius: 3px;
 }
 
-.spotlight {
-  position: relative;
-}
-
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    280px circle at var(--x, 50%) var(--y, 50%),
-    rgb(255 255 255 / 0.045),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 250ms var(--ease-out-strong);
-  pointer-events: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight:hover::before {
-    opacity: 1;
-  }
-}
-
+/* 入场动画：页面加载期间浏览器正忙，CSS keyframes 跑在合成器上不掉帧 */
 @keyframes enter {
   from {
     opacity: 0;
@@ -89,7 +66,8 @@ body {
   animation-delay: var(--enter-delay, 0ms);
 }
 
-.js .reveal {
+/* 滚动显现：由 v-reveal 指令在客户端挂载，IntersectionObserver 只触发一次 */
+.reveal {
   opacity: 0;
   transform: translateY(14px);
   transition:
@@ -97,19 +75,47 @@ body {
     transform 450ms var(--ease-out-strong);
 }
 
-.js .reveal.is-visible {
+.reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* 卡片聚光灯：仅透明度变化，hover 媒体查询门控避免触屏误触发 */
+.spotlight {
+  position: relative;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--x, 50%) var(--y, 50%),
+    rgb(255 255 255 / 0.045),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 250ms var(--ease-out-strong);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   .enter {
     animation-name: enter-fade;
   }
-  .js .reveal {
+
+  .reveal {
     transform: none;
     transition-property: opacity;
   }

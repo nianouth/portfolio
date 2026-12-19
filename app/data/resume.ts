@@ -24,6 +24,11 @@ export interface Education {
   period: string;
 }
 
+export interface SkillGroup {
+  group: string;
+  items: string[];
+}
+
 export const resume = {
   name: "张俭龙",
   title: "前端开发工程师",
@@ -56,7 +61,7 @@ export const resume = {
       group: "综合能力",
       items: ["团队管理（3-5 人）", "技术选型", "服务器运维", "国际化开发"],
     },
-  ],
+  ] as SkillGroup[],
 
   projects: [
     {
